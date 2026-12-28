@@ -265,30 +265,84 @@
     khung.innerHTML =
       phan_dau_html + khoi_muc_tieu + khoi_hoc_van + khoi_ky_nang + khoi_kinh_nghiem + khoi_du_an + khoi_chung_chi + khoi_hoat_dong;
 
+    function hoan_tat_ket_xuat() {
+      tu_dong_can_chinh_mot_trang_client();
+      window.__DA_KET_XUAT_ATS__ = true;
+      var tham_so = new URLSearchParams(window.location.search);
+      if (tham_so.get("tu_dong_in") === "1" && !window.__DA_GOI_IN_TU_DONG__) {
+        window.__DA_GOI_IN_TU_DONG__ = true;
+        setTimeout(function () {
+          window.print();
+        }, 120);
+      }
+    }
+
     var the_anh = document.getElementById("anh_the_ats_img");
     if (the_anh && !the_anh.complete) {
-      the_anh.addEventListener("load", function () {
-        window.__DA_KET_XUAT_ATS__ = true;
-      });
-      the_anh.addEventListener("error", function () {
-        window.__DA_KET_XUAT_ATS__ = true;
-      });
+      the_anh.addEventListener("load", hoan_tat_ket_xuat);
+      the_anh.addEventListener("error", hoan_tat_ket_xuat);
     } else {
-      window.__DA_KET_XUAT_ATS__ = true;
+      hoan_tat_ket_xuat();
     }
   }
 
-  window.ket_noi_api
-    .lay_du_lieu_ho_so_cv()
-    .then(function (ket_qua) {
-      ket_xuat_giao_dien_ats(ket_qua.du_lieu);
-    })
-    .catch(function (loi) {
-      var khung = document.getElementById("trang_giay_ats");
-      if (khung) {
-        khung.innerHTML = "<p>Lỗi tải dữ liệu CV ATS: " + thoat(loi.message) + "</p>";
+  function tu_dong_can_chinh_mot_trang_client() {
+    var khung = document.getElementById("trang_giay_ats");
+    if (!khung) return;
+    var chieu_cao_toi_da_a4 = 1110;
+    var ti_le = 1.0;
+    while (ti_le >= 0.76) {
+      document.documentElement.style.setProperty("--ti_le_co_chu_ats", String(ti_le));
+      if (Math.ceil(khung.scrollHeight) <= chieu_cao_toi_da_a4 || ti_le <= 0.76) {
+        break;
       }
-      window.__DA_KET_XUAT_ATS__ = true;
-    });
+      ti_le = Number((ti_le - 0.02).toFixed(2));
+    }
+  }
+
+  window.cap_nhat_giao_dien_ats = ket_xuat_giao_dien_ats;
+
+  window.addEventListener("message", function (su_kien) {
+    if (!su_kien.data || typeof su_kien.data !== "object") return;
+    if (su_kien.data.loai === "CAP_NHAT_DU_LIEU_CV" && su_kien.data.du_lieu) {
+      ket_xuat_giao_dien_ats(su_kien.data.du_lieu);
+    } else if (su_kien.data.loai === "IN_PDF_TRUC_TIEP") {
+      if (su_kien.data.du_lieu) {
+        ket_xuat_giao_dien_ats(su_kien.data.du_lieu);
+      }
+      setTimeout(function () {
+        window.print();
+      }, 150);
+    }
+  });
+
+  var tham_so_url = new URLSearchParams(window.location.search);
+  var dung_ban_nhap = tham_so_url.get("dung_ban_nhap") === "1" || tham_so_url.get("tu_dong_in") === "1";
+  var ban_nhap_da_doc = null;
+  if (dung_ban_nhap) {
+    try {
+      var chuoi_nhap = localStorage.getItem("du_lieu_cv_dang_soan");
+      if (chuoi_nhap) ban_nhap_da_doc = JSON.parse(chuoi_nhap);
+    } catch (loi) {
+      ban_nhap_da_doc = null;
+    }
+  }
+
+  if (ban_nhap_da_doc) {
+    ket_xuat_giao_dien_ats(ban_nhap_da_doc);
+  } else {
+    window.ket_noi_api
+      .lay_du_lieu_ho_so_cv()
+      .then(function (ket_qua) {
+        ket_xuat_giao_dien_ats(ket_qua.du_lieu);
+      })
+      .catch(function (loi) {
+        var khung = document.getElementById("trang_giay_ats");
+        if (khung) {
+          khung.innerHTML = "<p>Lỗi tải dữ liệu CV ATS: " + thoat(loi.message) + "</p>";
+        }
+        window.__DA_KET_XUAT_ATS__ = true;
+      });
+  }
 })();
 

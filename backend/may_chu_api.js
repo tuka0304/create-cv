@@ -2,6 +2,7 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 const {
+  chuan_hoa_du_lieu_cv,
   doc_cau_hinh_cv,
   ghi_cau_hinh_cv,
   cap_nhat_anh_trong_cau_hinh,
@@ -9,6 +10,7 @@ const {
 } = require("./dich_vu/dich_vu_du_lieu_cv");
 const { tao_buffer_pdf_chuan_ats } = require("./dich_vu/dich_vu_xuat_pdf");
 const { xu_ly_tao_anh_the_tu_data_url } = require("./dich_vu/dich_vu_anh_the");
+const { lay_ho_so_tu_github } = require("./dich_vu/dich_vu_github");
 
 const thu_muc_backend = __dirname;
 const thu_muc_goc = path.resolve(__dirname, "..");
@@ -99,6 +101,18 @@ function khoi_dong_may_chu_api() {
         return;
       }
 
+      if (yeu_cau.method === "GET" && duong_dan_url === "/api/github") {
+        try {
+          const url_day_du = new URL(yeu_cau.url, "http://localhost");
+          const lien_ket = url_day_du.searchParams.get("lien_ket") || "";
+          const ho_so_github = await lay_ho_so_tu_github(lien_ket);
+          gui_json(phan_hoi, 200, ho_so_github);
+        } catch (loi) {
+          gui_json(phan_hoi, 400, { thanh_cong: false, loi: loi.message });
+        }
+        return;
+      }
+
       if (yeu_cau.method === "GET" && duong_dan_url === "/api/xuat_pdf_ats") {
         try {
           const ket_qua = await tao_buffer_pdf_chuan_ats(thu_muc_goc);
@@ -111,6 +125,39 @@ function khoi_dong_may_chu_api() {
           phan_hoi.end(ket_qua.bo_dem_pdf);
         } catch (loi) {
           gui_json(phan_hoi, 500, { thanh_cong: false, loi: loi.message });
+        }
+        return;
+      }
+
+      if (yeu_cau.method === "POST" && duong_dan_url === "/api/xuat_pdf_ats") {
+        try {
+          const than = await doc_than_json(yeu_cau);
+          const du_lieu_tho = than && than.du_lieu_cv ? than.du_lieu_cv : than;
+          const du_lieu_chuan = chuan_hoa_du_lieu_cv(du_lieu_tho, "bieu_mau_web");
+
+          if (than && than.luu_vao_cau_hinh === true) {
+            const du_lieu_luu = JSON.parse(JSON.stringify(du_lieu_chuan));
+            const anh_chuoi = du_lieu_luu.thong_tin_ca_nhan.duong_dan_anh || "";
+            if (anh_chuoi.startsWith("data:image/")) {
+              const chuoi_base64 = anh_chuoi.replace(/^data:image\/\w+;base64,/, "");
+              fs.writeFileSync(path.join(thu_muc_luu_tru, "anh_ca_nhan_cv.jpg"), Buffer.from(chuoi_base64, "base64"));
+              du_lieu_luu.thong_tin_ca_nhan.duong_dan_anh = "anh_ca_nhan_cv.jpg";
+            }
+            delete du_lieu_luu.ten_tep_nguon;
+            delete du_lieu_luu.thong_tin_ca_nhan.url_anh_hien_thi;
+            ghi_cau_hinh_cv(thu_muc_goc, du_lieu_luu);
+          }
+
+          const ket_qua = await tao_buffer_pdf_chuan_ats(thu_muc_goc, du_lieu_chuan);
+          const ten_tep_pdf = ket_qua.du_lieu_cv.cau_hinh_chung.ten_tep_pdf || "ho_so_cv_ats.pdf";
+          phan_hoi.writeHead(200, {
+            "Content-Type": "application/pdf",
+            "Content-Disposition": 'attachment; filename="' + ten_tep_pdf + '"',
+            "Access-Control-Allow-Origin": "*"
+          });
+          phan_hoi.end(ket_qua.bo_dem_pdf);
+        } catch (loi) {
+          gui_json(phan_hoi, 400, { thanh_cong: false, loi: loi.message });
         }
         return;
       }

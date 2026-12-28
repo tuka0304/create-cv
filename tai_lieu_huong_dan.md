@@ -1,13 +1,17 @@
 # Hướng Dẫn Sử Dụng Hệ Thống Tạo CV Web & Xuất PDF 1 Trang Chuẩn ATS
 
-Hệ thống được thiết kế theo kiến trúc **tách rời Frontend và Backend** rõ ràng:
-- `frontend/`: Ứng dụng giao diện thuần HTML/CSS/JS độc lập (`index.html`, `ban_in_ats.html`, `tao_anh_the.html`), giao tiếp với Backend qua REST API hoặc tự động chuyển sang dữ liệu tĩnh khi xuất bản lên GitHub Pages.
-- `backend/`: Máy chủ REST API (`may_chu_api.js`) và các dịch vụ xử lý `cv.yaml`, xuất PDF 1 trang chuẩn ATS, xử lý ảnh thẻ 3x4 và lưu yêu cầu làm CV web động.
+Hệ thống được thiết kế theo kiến trúc **tách rời Frontend và Backend**:
+- `frontend/`: Ứng dụng web trực quan (`index.html`, `ban_in_ats.html`, `tao_anh_the.html`) cho phép nhập link GitHub, tải ảnh cá nhân tự tạo ảnh thẻ 3x4, điền thông tin theo mẫu và xuất PDF 1 trang chuẩn ATS.
+- `backend/`: Máy chủ REST API (`may_chu_api.js`) lấy dữ liệu GitHub, xử lý `cv.yaml`, kết xuất PDF 1 trang chuẩn ATS bằng Puppeteer và lưu yêu cầu làm CV web động.
 
-## 1. Chỉnh sửa thông tin cá nhân
-Mở tệp `cv.yaml` ở thư mục gốc (hoặc `config.json`) và cập nhật thông tin cá nhân, học vấn, kỹ năng, dự án, kinh nghiệm và cấu hình `dich_vu_lam_cv_dong`.
+## 1. Tạo CV trực tiếp trên Giao diện Web
+Mở trang chủ (`http://localhost:3000` khi chạy cục bộ hoặc link GitHub Pages) tại tab **Điền Mẫu & Tạo CV**:
+1. **Nhập nhanh từ Link GitHub**: Dán link GitHub (ví dụ `https://github.com/tuka0304`) rồi bấm **Lấy thông tin từ GitHub** để tự động điền thông tin cá nhân, kỹ năng và dự án.
+2. **Tải ảnh cá nhân & Tạo ảnh thẻ 3x4**: Chọn ảnh bất kỳ có gương mặt từ máy (hoặc lấy ảnh GitHub), chọn kiểu áo sơ mi trắng nền xanh/trắng và bật **Đính kèm ảnh cá nhân 3x4 vào file PDF ATS** nếu muốn hiển thị ảnh trong PDF.
+3. **Điền & chỉnh sửa thông tin theo mẫu**: Chỉnh sửa trực tiếp và xem trước bản PDF A4 ở cột bên phải theo thời gian thực.
+4. **Xuất PDF Chuẩn ATS (1 Trang)**: Bấm nút **Xuất PDF Chuẩn ATS (1 Trang)** để tải file PDF về máy.
 
-## 2. Chạy ở chế độ Tách rời Frontend & Backend
+## 2. Chạy thử trên máy cá nhân (Tách rời Frontend & Backend)
 Cài đặt thư viện cho cả 2 workspace (chỉ cần 1 lần):
 ```bash
 npm install
@@ -17,20 +21,13 @@ Chạy đồng thời **Backend API (`http://localhost:4000`)** và **Frontend (
 ```bash
 npm run xem_thu
 ```
-Hoặc mở 2 terminal riêng biệt để chạy độc lập:
+Hoặc chạy riêng từng tầng:
 ```bash
 npm run chay_backend
 npm run chay_frontend
 ```
 
-## 3. Tạo Ảnh Thẻ 3x4 Tự Động (Áo Trắng • Nền Xanh / Trắng)
-- **Trên giao diện Frontend**: Mở `http://localhost:3000/tao_anh_the.html` (hoặc bấm nút **Tạo Ảnh Thẻ 3x4**), tải ảnh chân dung lên, chọn nền và bấm **Gắn trực tiếp vào CV** (gửi thẳng về `POST http://localhost:4000/api/gan_anh_the_vao_cv`).
-- **Qua dòng lệnh CLI**:
-```bash
-npm run tao_anh_the -- duong_dan_anh.jpg --nen=xanh_dam --kieu_ao=so_mi_trang --gan_vao_cv --hien_tren_pdf
-```
-
-## 4. Đóng gói Tĩnh & Deploy GitHub Pages
+## 3. Đóng gói Tĩnh & Deploy GitHub Pages
 Chạy lệnh đóng gói toàn bộ Frontend + dữ liệu tĩnh + PDF 1 trang chuẩn ATS vào thư mục `dau_ra/`:
 ```bash
 npm run xay_dung

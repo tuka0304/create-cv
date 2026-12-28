@@ -38,16 +38,13 @@
       "</span>" +
       "</div>" +
       '<div class="nhom_chuyen_che_do">' +
-      '<button type="button" class="nut_tab_che_do dang_chon" data-che-do-xem="web">Web Portfolio</button>' +
+      '<button type="button" class="nut_tab_che_do dang_chon" data-che-do-xem="tao_cv">Điền Mẫu & Tạo CV</button>' +
+      '<button type="button" class="nut_tab_che_do" data-che-do-xem="web">Web Portfolio</button>' +
       '<button type="button" class="nut_tab_che_do" data-che-do-xem="ats">Bản PDF Chuẩn ATS (1 Trang)</button>' +
       "</div>" +
       '<div class="nhom_tac_vu_nhanh">' +
-      '<a class="nut_bam nut_chinh" href="' +
-      thoat(duong_dan_tai_pdf) +
-      '" download="' +
-      thoat(ten_tep_pdf) +
-      '">Tải PDF Chuẩn ATS</a>' +
-      '<a class="nut_bam nut_vien" href="tao_anh_the.html">Tạo Ảnh Thẻ 3x4</a>' +
+      '<button type="button" class="nut_bam nut_chinh" id="nut_xuat_pdf_nhanh_thanh_tren">Xuất PDF Chuẩn ATS</button>' +
+      '<a class="nut_bam nut_vien" href="tao_anh_the.html">Studio Ảnh Thẻ 3x4</a>' +
       (dich_vu.hien_thi_nut
         ? '<button type="button" class="nut_bam nut_vien" data-mo-hop-thoai-dich-vu">Làm CV Web Động</button>'
         : "") +
@@ -274,11 +271,7 @@
 
     var khoi_xem_ats = document.getElementById("khoi_xem_ats");
     khoi_xem_ats.innerHTML =
-      '<div class="thanh_thong_bao_ats"><div><strong>Bản dàn trang 1 cột chuẩn máy lọc hồ sơ (ATS)</strong><p style="font-size:0.86rem;color:var(--mau_chu_phu);">Tự động co giãn vừa khít đúng 1 trang A4 khi xuất PDF.</p></div><div class="nhom_tac_vu_nhanh"><a class="nut_bam nut_chinh" href="' +
-      thoat(duong_dan_tai_pdf) +
-      '" download="' +
-      thoat(ten_tep_pdf) +
-      '">Tải xuống PDF (1 Trang)</a><a class="nut_bam nut_vien" href="ban_in_ats.html" target="_blank" rel="noopener noreferrer">Mở toàn màn hình</a></div></div><div class="khung_giay_ats_nhung"><iframe class="khung_iframe_ats" src="ban_in_ats.html" title="Bản xem trước CV chuẩn ATS"></iframe></div>';
+      '<div class="thanh_thong_bao_ats"><div><strong>Bản dàn trang 1 cột chuẩn máy lọc hồ sơ (ATS)</strong><p style="font-size:0.86rem;color:var(--mau_chu_phu);">Tự động co giãn vừa khít đúng 1 trang A4 khi xuất PDF.</p></div><div class="nhom_tac_vu_nhanh"><button type="button" class="nut_bam nut_chinh" id="nut_xuat_pdf_trong_tab_ats">Xuất PDF Chuẩn ATS (1 Trang)</button><a class="nut_bam nut_vien" href="ban_in_ats.html?dung_ban_nhap=1" target="_blank" rel="noopener noreferrer">Mở toàn màn hình</a></div></div><div class="khung_giay_ats_nhung"><iframe class="khung_iframe_ats" id="khung_iframe_ats_toan_man" src="ban_in_ats.html?dung_ban_nhap=1" title="Bản xem trước CV chuẩn ATS"></iframe></div>';
 
     var vung_nut_noi = document.getElementById("vung_nut_noi_dich_vu");
     vung_nut_noi.innerHTML = dich_vu.hien_thi_nut
@@ -349,10 +342,26 @@
     }
   }
 
+  window.ket_xuat_trang_web_tu_du_lieu = ket_xuat_trang_web;
+
   window.ket_noi_api
     .lay_du_lieu_ho_so_cv()
     .then(function (ket_qua) {
-      ket_xuat_trang_web(ket_qua.du_lieu, ket_qua.che_do_api);
+      var du_lieu_khoi_tao = ket_qua.du_lieu;
+      try {
+        var ban_nhap = localStorage.getItem("du_lieu_cv_dang_soan");
+        if (ban_nhap) {
+          var ban_nhap_json = JSON.parse(ban_nhap);
+          if (ban_nhap_json && ban_nhap_json.thong_tin_ca_nhan) {
+            du_lieu_khoi_tao = ban_nhap_json;
+          }
+        }
+      } catch (loi) {
+      }
+      ket_xuat_trang_web(du_lieu_khoi_tao, ket_qua.che_do_api);
+      if (window.khoi_tao_trinh_tao_cv) {
+        window.khoi_tao_trinh_tao_cv(du_lieu_khoi_tao, ket_qua.du_lieu, ket_qua.che_do_api);
+      }
     })
     .catch(function (loi) {
       var khoi_web = document.getElementById("khoi_web_portfolio");

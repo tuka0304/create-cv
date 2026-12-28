@@ -518,11 +518,11 @@ function ve_trang_phuc_studio(ctx, tam_x, y_co_ao, rong_co, kieu_ao, mau_nen) {
   ctx.restore();
 }
 
-function ket_xuat_anh_the_3x4() {
+function ket_xuat_anh_the_3x4(khung_ve_tuy_chon) {
   if (!du_lieu_da_phan_tich) {
     return;
   }
-  const khung_ve = document.getElementById("khung_ve_ket_qua");
+  const khung_ve = khung_ve_tuy_chon || document.getElementById("khung_ve_ket_qua");
   if (!khung_ve) return;
   const ctx = khung_ve.getContext("2d");
 
@@ -635,6 +635,9 @@ function tai_xuong_tu_url(data_url, ten_tep) {
 }
 
 function khoi_dong_giao_dien_studio() {
+  if (!document.getElementById("khung_ve_ket_qua")) {
+    return;
+  }
   const nut_doi_che_do = document.getElementById("nut_doi_che_do_studio");
   if (nut_doi_che_do) {
     nut_doi_che_do.addEventListener("click", () => {
@@ -791,9 +794,43 @@ function khoi_dong_giao_dien_studio() {
 window.xu_ly_anh_the_tu_dong = async function (du_lieu_anh_url, tuy_chon) {
   Object.assign(cau_hinh_hien_tai, tuy_chon || {});
   await phan_tich_anh_chan_dung(du_lieu_anh_url);
-  ket_xuat_anh_the_3x4();
-  const khung_ve = document.getElementById("khung_ve_ket_qua");
+  let khung_ve = document.getElementById("khung_ve_ket_qua");
+  if (!khung_ve) {
+    khung_ve = document.createElement("canvas");
+    khung_ve.width = CHIEU_RONG_3X4;
+    khung_ve.height = CHIEU_CAO_3X4;
+  }
+  ket_xuat_anh_the_3x4(khung_ve);
+  if (tuy_chon && tuy_chon.dinh_dang === "jpeg") {
+    return khung_ve.toDataURL("image/jpeg", 0.92);
+  }
   return khung_ve.toDataURL("image/png");
+};
+
+window.cat_anh_goc_3x4 = async function (du_lieu_anh_url) {
+  const anh = await tai_anh_tu_url(du_lieu_anh_url);
+  const rong_goc = anh.naturalWidth;
+  const cao_goc = anh.naturalHeight;
+  const ti_le_dich = 3 / 4;
+  let rong_cat = rong_goc;
+  let cao_cat = cao_goc;
+  let x_cat = 0;
+  let y_cat = 0;
+
+  if (rong_goc / cao_goc > ti_le_dich) {
+    rong_cat = Math.round(cao_goc * ti_le_dich);
+    x_cat = Math.round((rong_goc - rong_cat) / 2);
+  } else {
+    cao_cat = Math.round(rong_goc / ti_le_dich);
+    y_cat = Math.round((cao_goc - cao_cat) / 4);
+  }
+
+  const khung = document.createElement("canvas");
+  khung.width = 600;
+  khung.height = 800;
+  const ctx = khung.getContext("2d");
+  ctx.drawImage(anh, x_cat, y_cat, rong_cat, cao_cat, 0, 0, 600, 800);
+  return khung.toDataURL("image/jpeg", 0.92);
 };
 
 khoi_dong_giao_dien_studio();

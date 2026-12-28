@@ -14,13 +14,9 @@ function lay_duong_dan_cau_hinh(thu_muc_goc) {
   throw new Error("Không tìm thấy tệp cấu hình cv.yaml hoặc config.json tại thư mục gốc.");
 }
 
-function doc_cau_hinh_cv(thu_muc_goc) {
-  const thong_tin_tep = lay_duong_dan_cau_hinh(thu_muc_goc);
-  const noi_dung = fs.readFileSync(thong_tin_tep.duong_dan, "utf8");
-  const du_lieu_tho = thong_tin_tep.loai === "yaml" ? yaml.load(noi_dung) : JSON.parse(noi_dung);
-
+function chuan_hoa_du_lieu_cv(du_lieu_tho, ten_tep_nguon) {
   if (!du_lieu_tho || typeof du_lieu_tho !== "object") {
-    throw new Error("Dữ liệu trong " + thong_tin_tep.ten_tep + " không hợp lệ.");
+    throw new Error("Dữ liệu trong " + (ten_tep_nguon || "cấu hình") + " không hợp lệ.");
   }
 
   const cau_hinh_chung = Object.assign(
@@ -68,7 +64,7 @@ function doc_cau_hinh_cv(thu_muc_goc) {
   );
 
   return {
-    ten_tep_nguon: thong_tin_tep.ten_tep,
+    ten_tep_nguon: ten_tep_nguon || "cv.yaml",
     cau_hinh_chung,
     thong_tin_ca_nhan,
     muc_tieu_nghe_nghiep: du_lieu_tho.muc_tieu_nghe_nghiep || "",
@@ -80,6 +76,13 @@ function doc_cau_hinh_cv(thu_muc_goc) {
     hoat_dong_ngoai_khoa: Array.isArray(du_lieu_tho.hoat_dong_ngoai_khoa) ? du_lieu_tho.hoat_dong_ngoai_khoa : [],
     dich_vu_lam_cv_dong
   };
+}
+
+function doc_cau_hinh_cv(thu_muc_goc) {
+  const thong_tin_tep = lay_duong_dan_cau_hinh(thu_muc_goc);
+  const noi_dung = fs.readFileSync(thong_tin_tep.duong_dan, "utf8");
+  const du_lieu_tho = thong_tin_tep.loai === "yaml" ? yaml.load(noi_dung) : JSON.parse(noi_dung);
+  return chuan_hoa_du_lieu_cv(du_lieu_tho, thong_tin_tep.ten_tep);
 }
 
 function ghi_cau_hinh_cv(thu_muc_goc, du_lieu_moi) {
@@ -138,6 +141,7 @@ function luu_yeu_cau_cv_dong(thu_muc_backend, du_lieu_yeu_cau) {
 }
 
 module.exports = {
+  chuan_hoa_du_lieu_cv,
   doc_cau_hinh_cv,
   ghi_cau_hinh_cv,
   cap_nhat_anh_trong_cau_hinh,

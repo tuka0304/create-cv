@@ -1,5 +1,6 @@
 window.khoi_dong_tuong_tac_web = function () {
   var nut_tab_danh_sach = document.querySelectorAll("[data-che-do-xem]");
+  var khoi_tao_cv_truc_quan = document.getElementById("khoi_tao_cv_truc_quan");
   var khoi_web_portfolio = document.getElementById("khoi_web_portfolio");
   var khoi_xem_ats = document.getElementById("khoi_xem_ats");
   var nut_doi_giao_dien = document.getElementById("nut_doi_giao_dien");
@@ -10,24 +11,56 @@ window.khoi_dong_tuong_tac_web = function () {
   var nut_dong_hop_thoai = document.getElementById("nut_dong_hop_thoai");
 
   function dat_che_do_xem(che_do) {
+    window.__CHE_DO_XEM_HIEN_TAI__ = che_do;
     nut_tab_danh_sach.forEach(function (nut) {
       var khop = nut.getAttribute("data-che-do-xem") === che_do;
       nut.classList.toggle("dang_chon", khop);
     });
+    if (khoi_tao_cv_truc_quan) {
+      khoi_tao_cv_truc_quan.classList.toggle("an_khoi", che_do !== "tao_cv");
+    }
+    if (khoi_web_portfolio) {
+      khoi_web_portfolio.classList.toggle("an_khoi", che_do !== "web");
+    }
+    if (khoi_xem_ats) {
+      khoi_xem_ats.classList.toggle("an_khoi", che_do !== "ats");
+    }
     if (che_do === "ats") {
-      khoi_web_portfolio.classList.add("an_khoi");
-      khoi_xem_ats.classList.remove("an_khoi");
-    } else {
-      khoi_xem_ats.classList.add("an_khoi");
-      khoi_web_portfolio.classList.remove("an_khoi");
+      var iframe_toan_man = document.getElementById("khung_iframe_ats_toan_man");
+      if (iframe_toan_man && iframe_toan_man.contentWindow && window.lay_du_lieu_cv_dang_soan) {
+        iframe_toan_man.contentWindow.postMessage(
+          { loai: "CAP_NHAT_DU_LIEU_CV", du_lieu: window.lay_du_lieu_cv_dang_soan() },
+          "*"
+        );
+      }
     }
   }
+
+  dat_che_do_xem(window.__CHE_DO_XEM_HIEN_TAI__ || "tao_cv");
 
   nut_tab_danh_sach.forEach(function (nut) {
     nut.addEventListener("click", function () {
       dat_che_do_xem(nut.getAttribute("data-che-do-xem"));
     });
   });
+
+  var nut_xuat_thanh_tren = document.getElementById("nut_xuat_pdf_nhanh_thanh_tren");
+  if (nut_xuat_thanh_tren) {
+    nut_xuat_thanh_tren.addEventListener("click", function () {
+      if (window.thuc_hien_xuat_pdf_tu_trinh_tao) {
+        window.thuc_hien_xuat_pdf_tu_trinh_tao();
+      }
+    });
+  }
+
+  var nut_xuat_tab_ats = document.getElementById("nut_xuat_pdf_trong_tab_ats");
+  if (nut_xuat_tab_ats) {
+    nut_xuat_tab_ats.addEventListener("click", function () {
+      if (window.thuc_hien_xuat_pdf_tu_trinh_tao) {
+        window.thuc_hien_xuat_pdf_tu_trinh_tao();
+      }
+    });
+  }
 
   function ap_dung_giao_dien(che_do) {
     document.documentElement.setAttribute("data-giao-dien", che_do);
