@@ -1,7 +1,6 @@
 const fs = require("fs");
 const http = require("http");
 const path = require("path");
-const { chuan_bi_mo_hinh_ai } = require("./tai_mo_hinh_ai");
 
 const thu_muc_frontend = path.resolve(__dirname, "..");
 const cong_frontend = Number(process.env.FRONTEND_PORT || process.env.PORT || 3000);
@@ -11,11 +10,7 @@ const bang_loai_tep = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
-  ".mjs": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
-  ".wasm": "application/wasm",
-  ".task": "application/octet-stream",
-  ".tflite": "application/octet-stream",
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
@@ -24,8 +19,6 @@ const bang_loai_tep = {
 };
 
 async function khoi_dong_may_chu_frontend() {
-  await chuan_bi_mo_hinh_ai(thu_muc_frontend);
-
   const may_chu = http.createServer((yeu_cau, phan_hoi) => {
     const duong_dan_url = (yeu_cau.url || "/").split("?")[0];
 
@@ -63,4 +56,3 @@ if (require.main === module) {
 module.exports = {
   khoi_dong_may_chu_frontend
 };
-

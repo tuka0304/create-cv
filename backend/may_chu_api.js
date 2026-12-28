@@ -9,7 +9,6 @@ const {
   luu_yeu_cau_cv_dong
 } = require("./dich_vu/dich_vu_du_lieu_cv");
 const { tao_buffer_pdf_chuan_ats } = require("./dich_vu/dich_vu_xuat_pdf");
-const { xu_ly_tao_anh_the_tu_data_url } = require("./dich_vu/dich_vu_anh_the");
 const { lay_ho_so_tu_github } = require("./dich_vu/dich_vu_github");
 
 const thu_muc_backend = __dirname;
@@ -156,40 +155,6 @@ function khoi_dong_may_chu_api() {
             "Access-Control-Allow-Origin": "*"
           });
           phan_hoi.end(ket_qua.bo_dem_pdf);
-        } catch (loi) {
-          gui_json(phan_hoi, 400, { thanh_cong: false, loi: loi.message });
-        }
-        return;
-      }
-
-      if (yeu_cau.method === "POST" && duong_dan_url === "/api/gan_anh_the_vao_cv") {
-        try {
-          const than = await doc_than_json(yeu_cau);
-          const chuoi_base64 = String(than.du_lieu_anh || "").replace(/^data:image\/\w+;base64,/, "");
-          const bo_dem = Buffer.from(chuoi_base64, "base64");
-          fs.writeFileSync(path.join(thu_muc_luu_tru, "anh_the_3x4.png"), bo_dem);
-          const hien_pdf = typeof than.hien_thi_anh_tren_pdf === "boolean" ? than.hien_thi_anh_tren_pdf : undefined;
-          cap_nhat_anh_trong_cau_hinh(thu_muc_goc, "anh_the_3x4.png", hien_pdf);
-          gui_json(phan_hoi, 200, { thanh_cong: true, duong_dan_anh: "anh_the_3x4.png" });
-        } catch (loi) {
-          gui_json(phan_hoi, 400, { thanh_cong: false, loi: loi.message });
-        }
-        return;
-      }
-
-      if (yeu_cau.method === "POST" && duong_dan_url === "/api/tao_anh_the_3x4") {
-        try {
-          const than = await doc_than_json(yeu_cau);
-          const ket_qua_png = await xu_ly_tao_anh_the_tu_data_url(thu_muc_goc, than.du_lieu_anh, {
-            mau_nen: than.mau_nen,
-            kieu_ao: than.kieu_ao
-          });
-          if (than.gan_vao_cv) {
-            const chuoi_base64 = ket_qua_png.replace(/^data:image\/png;base64,/, "");
-            fs.writeFileSync(path.join(thu_muc_luu_tru, "anh_the_3x4.png"), Buffer.from(chuoi_base64, "base64"));
-            cap_nhat_anh_trong_cau_hinh(thu_muc_goc, "anh_the_3x4.png", Boolean(than.hien_tren_pdf));
-          }
-          gui_json(phan_hoi, 200, { thanh_cong: true, du_lieu_anh: ket_qua_png });
         } catch (loi) {
           gui_json(phan_hoi, 400, { thanh_cong: false, loi: loi.message });
         }

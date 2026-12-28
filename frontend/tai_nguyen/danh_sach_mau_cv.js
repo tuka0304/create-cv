@@ -102,9 +102,9 @@
     },
     {
       ma_mau: "ats_anh_the_tieu_chuan",
-      ten_mau: "Mẫu Hồ Sơ Chuẩn Doanh Nghiệp VN (Ảnh 3x4 Trái)",
+      ten_mau: "Mẫu Hồ Sơ Chuẩn Doanh Nghiệp VN (Có Ảnh Cá Nhân)",
       nhom_nganh: "Ngân hàng • Kế toán • Hành chính • Tập đoàn VN",
-      mo_ta_mau: "Ảnh thẻ 3x4 áo trắng nền xanh đặt bên trái đầu trang, nền tiêu đề xám nhẹ trang nhã.",
+      mo_ta_mau: "Ảnh cá nhân đặt bên trái đầu trang, nền tiêu đề xám nhẹ trang nhã.",
       mau_chu_dao_goi_y: "#0f766e",
       ngon_ngu_muc_ats: "tieng_viet",
       bat_anh_3x4_mac_dinh: true,
@@ -216,3 +216,4 @@
     tim_mau_theo_ma: tim_mau_theo_ma
   };
 })(window);
+

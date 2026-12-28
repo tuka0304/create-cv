@@ -215,25 +215,6 @@
     return await phan_hoi.json();
   }
 
-  async function gui_anh_the_len_backend(du_lieu_anh, hien_thi_anh_tren_pdf) {
-    var dia_chi_backend = lay_dia_chi_backend();
-    if (!dia_chi_backend) {
-      throw new Error("Đang ở chế độ tĩnh, không có máy chủ Backend.");
-    }
-    var phan_hoi = await fetch(dia_chi_backend + "/api/gan_anh_the_vao_cv", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        du_lieu_anh: du_lieu_anh,
-        hien_thi_anh_tren_pdf: Boolean(hien_thi_anh_tren_pdf)
-      })
-    });
-    if (!phan_hoi.ok) {
-      throw new Error("Backend từ chối lưu ảnh thẻ.");
-    }
-    return await phan_hoi.json();
-  }
-
   async function gui_yeu_cau_cv_dong_len_backend(du_lieu_yeu_cau) {
     var dia_chi_backend = lay_dia_chi_backend();
     if (!dia_chi_backend) {
@@ -257,7 +238,6 @@
     lay_thong_tin_github: lay_thong_tin_github,
     xuat_pdf_tu_du_lieu_dong: xuat_pdf_tu_du_lieu_dong,
     luu_ho_so_cv_len_backend: luu_ho_so_cv_len_backend,
-    gui_anh_the_len_backend: gui_anh_the_len_backend,
     gui_yeu_cau_cv_dong_len_backend: gui_yeu_cau_cv_dong_len_backend
   };
 })(window);

@@ -88,7 +88,7 @@
   width: 30px;
   height: 40px;
   border-radius: 3px;
-  background: linear-gradient(180deg, #2563eb 65%, #ffffff 65%);
+  background: #e2e8f0;
   border: 1px solid #94a3b8;
   flex-shrink: 0;
 }
@@ -520,7 +520,7 @@
   width: 30px;
   height: 40px;
   border-radius: 3px;
-  background: linear-gradient(180deg, #2563eb 65%, #ffffff 65%);
+  background: #e2e8f0;
   border: 1px solid #94a3b8;
   flex-shrink: 0;
 }

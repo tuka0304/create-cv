@@ -46,7 +46,6 @@
       "</div>" +
       '<div class="nhom_tac_vu_nhanh">' +
       '<button type="button" class="nut_bam nut_chinh" id="nut_xuat_pdf_nhanh_thanh_tren">Xuất PDF Chuẩn ATS</button>' +
-      '<a class="nut_bam nut_vien" href="tao_anh_the.html">Studio Ảnh Thẻ 3x4</a>' +
       (dich_vu.hien_thi_nut
         ? '<button type="button" class="nut_bam nut_vien" data-mo-hop-thoai-dich-vu">Làm CV Web Động</button>'
         : "") +

@@ -233,18 +233,5 @@ window.khoi_dong_tuong_tac_web = function () {
       sao_chep_van_ban(tao_noi_dung_yeu_cau(), "Đã sao chép đầy đủ thông tin yêu cầu vào bộ nhớ tạm.");
     });
   }
-
-  var khung_anh_web = document.getElementById("khung_anh_dai_dien_web");
-  if (khung_anh_web && !khung_anh_web.querySelector("img")) {
-    try {
-      var anh_tam = localStorage.getItem("anh_the_3x4_tam_cho_cv");
-      if (anh_tam) {
-        khung_anh_web.classList.add("co_anh_the");
-        khung_anh_web.innerHTML = '<img src="' + anh_tam + '" alt="Ảnh thẻ 3x4">';
-      }
-    } catch (loi) {
-      return;
-    }
-  }
 };
 

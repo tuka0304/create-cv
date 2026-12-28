@@ -1,14 +1,27 @@
 const fs = require("fs");
 const path = require("path");
-const { chuan_bi_mo_hinh_ai, sao_chep_thu_muc_de_quy } = require("./tai_mo_hinh_ai");
+
+function sao_chep_thu_muc_de_quy(thu_muc_nguon, thu_muc_dich) {
+  if (!fs.existsSync(thu_muc_nguon)) return;
+  fs.mkdirSync(thu_muc_dich, { recursive: true });
+  const danh_sach = fs.readdirSync(thu_muc_nguon, { withFileTypes: true });
+  for (const muc of danh_sach) {
+    const duong_dan_nguon = path.join(thu_muc_nguon, muc.name);
+    const duong_dan_dich = path.join(thu_muc_dich, muc.name);
+    if (muc.isDirectory()) {
+      sao_chep_thu_muc_de_quy(duong_dan_nguon, duong_dan_dich);
+    } else {
+      fs.copyFileSync(duong_dan_nguon, duong_dan_dich);
+    }
+  }
+}
 
 async function dong_goi_frontend(thu_muc_dich) {
   const thu_muc_frontend = path.resolve(__dirname, "..");
-  await chuan_bi_mo_hinh_ai(thu_muc_frontend);
 
   fs.mkdirSync(thu_muc_dich, { recursive: true });
 
-  const danh_sach_html = ["index.html", "ban_in_ats.html", "tao_anh_the.html"];
+  const danh_sach_html = ["index.html", "ban_in_ats.html"];
   for (const ten_tep of danh_sach_html) {
     fs.copyFileSync(path.join(thu_muc_frontend, ten_tep), path.join(thu_muc_dich, ten_tep));
   }
@@ -39,4 +52,3 @@ if (require.main === module) {
 module.exports = {
   dong_goi_frontend
 };
-

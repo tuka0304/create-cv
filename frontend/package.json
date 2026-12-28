@@ -1,14 +1,9 @@
 {
   "name": "giao-dien-cv-ats",
   "version": "1.0.0",
-  "description": "Tang giao dien Frontend doc lap cho CV Web Portfolio, Ban in ATS va Studio Anh The 3x4.",
+  "description": "Tang giao dien Frontend doc lap cho CV Web Portfolio, Bieu mau tao CV va Ban in ATS.",
   "scripts": {
     "chay_dev": "node cong_cu_giao_dien/may_chu_frontend.js",
-    "tai_mo_hinh": "node cong_cu_giao_dien/tai_mo_hinh_ai.js",
     "dong_goi": "node cong_cu_giao_dien/dong_goi_frontend.js"
-  },
-  "dependencies": {
-    "@mediapipe/tasks-vision": "^0.10.18"
   }
 }
-

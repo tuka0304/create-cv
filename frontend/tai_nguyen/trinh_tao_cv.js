@@ -87,40 +87,42 @@
       du_lieu_hien_tai.thong_tin_ca_nhan.duong_dan_anh ||
       "";
     if (nguon) {
-      khung.innerHTML = '<img src="' + thoat(nguon) + '" alt="Ảnh cá nhân 3x4">';
+      khung.innerHTML = '<img src="' + thoat(nguon) + '" alt="Ảnh đại diện cá nhân">';
     } else {
       khung.innerHTML = "<span>Chưa có ảnh</span>";
     }
   }
 
+  function thu_gon_anh_tu_nhien(du_lieu_url) {
+    return new Promise(function (giai_quyet) {
+      var anh = new Image();
+      anh.crossOrigin = "anonymous";
+      anh.onload = function () {
+        var chieu_cao_toi_da = 720;
+        var ti_le = Math.min(1, chieu_cao_toi_da / Math.max(anh.naturalWidth, anh.naturalHeight));
+        var rong = Math.max(1, Math.round(anh.naturalWidth * ti_le));
+        var cao = Math.max(1, Math.round(anh.naturalHeight * ti_le));
+        var khung = document.createElement("canvas");
+        khung.width = rong;
+        khung.height = cao;
+        var ctx = khung.getContext("2d");
+        ctx.drawImage(anh, 0, 0, rong, cao);
+        giai_quyet(khung.toDataURL("image/jpeg", 0.92));
+      };
+      anh.onerror = function () {
+        giai_quyet(du_lieu_url);
+      };
+      anh.src = du_lieu_url;
+    });
+  }
+
   async function xu_ly_va_gan_anh(du_lieu_url) {
     if (!du_lieu_url) return;
     anh_goc_tam_thoi = du_lieu_url;
-    var che_do_anh = (document.getElementById("chon_kieu_anh_3x4") || {}).value || "so_mi_xanh";
-    dat_thong_bao("thong_bao_anh_ca_nhan", "Đang xử lý ảnh cá nhân sang chuẩn 3x4...", "");
+    dat_thong_bao("thong_bao_anh_ca_nhan", "Đang tải ảnh cá nhân...", "");
 
     try {
-      var ket_qua_anh = "";
-      if (che_do_anh === "giu_anh_goc") {
-        if (window.cat_anh_goc_3x4) {
-          ket_qua_anh = await window.cat_anh_goc_3x4(du_lieu_url);
-        } else {
-          ket_qua_anh = du_lieu_url;
-        }
-      } else {
-        if (!window.xu_ly_anh_the_tu_dong) {
-          throw new Error("Bộ xử lý AI ảnh thẻ 3x4 đang tải, vui lòng thử lại sau 1 giây.");
-        }
-        var tuy_chon = { mau_nen: "xanh_dam", kieu_ao: "so_mi_trang", dinh_dang: "jpeg" };
-        if (che_do_anh === "so_mi_trang") {
-          tuy_chon.mau_nen = "trang";
-        } else if (che_do_anh === "vest_xanh") {
-          tuy_chon.mau_nen = "xanh_dam";
-          tuy_chon.kieu_ao = "vest_cong_so";
-        }
-        ket_qua_anh = await window.xu_ly_anh_the_tu_dong(du_lieu_url, tuy_chon);
-      }
-
+      var ket_qua_anh = await thu_gon_anh_tu_nhien(du_lieu_url);
       du_lieu_hien_tai.thong_tin_ca_nhan.duong_dan_anh = ket_qua_anh;
       delete du_lieu_hien_tai.thong_tin_ca_nhan.url_anh_hien_thi;
       du_lieu_hien_tai.thong_tin_ca_nhan.hien_thi_anh_tren_pdf = true;
@@ -130,9 +132,9 @@
 
       cap_nhat_o_anh_nho();
       dong_bo_xem_truoc();
-      dat_thong_bao("thong_bao_anh_ca_nhan", "Đã xử lý ảnh 3x4 và gắn vào CV xem trước!", "thanh_cong");
+      dat_thong_bao("thong_bao_anh_ca_nhan", "Đã gắn ảnh cá nhân vào CV xem trước!", "thanh_cong");
     } catch (loi) {
-      dat_thong_bao("thong_bao_anh_ca_nhan", "Lỗi xử lý ảnh: " + loi.message, "loi");
+      dat_thong_bao("thong_bao_anh_ca_nhan", "Lỗi tải ảnh: " + loi.message, "loi");
     }
   }
 
@@ -643,7 +645,7 @@
       "</div>" +
       '<div class="nhom_cong_tac_muc">' +
       '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_github" checked><span>Link GitHub</span></label>' +
-      '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_anh_the" checked><span>Ảnh thẻ 3x4</span></label>' +
+      '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_anh_the" checked><span>Ảnh cá nhân</span></label>' +
       '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_hoc_van" checked><span>Học vấn</span></label>' +
       '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_ky_nang" checked><span>Kỹ năng</span></label>' +
       '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_kinh_nghiem" checked><span>Kinh nghiệm</span></label>' +
@@ -661,7 +663,7 @@
       '<div class="thanh_trang_thai_trinh_tao" id="thong_bao_github"></div>' +
       "</section>" +
       '<section class="the_nhap_lieu" id="phan_nhap_anh_3x4">' +
-      '<h2 class="tieu_de_phan_nhap"><span>2. Ảnh cá nhân & Tự tạo ảnh thẻ 3x4</span></h2>' +
+      '<h2 class="tieu_de_phan_nhap"><span>2. Ảnh đại diện cá nhân (Tùy chọn)</span></h2>' +
       '<div class="khung_tai_anh_nhanh">' +
       '<div class="anh_xem_truoc_nho" id="anh_xem_truoc_nho"><span>Chưa có ảnh</span></div>' +
       "<div>" +
@@ -670,16 +672,7 @@
       '<button type="button" class="nut_bam nut_vien an_khoi" id="nut_dung_avatar_github">Dùng ảnh GitHub</button>' +
       '<button type="button" class="nut_bam nut_vien" id="nut_xoa_anh_form">Xóa ảnh</button>' +
       "</div>" +
-      '<div class="truong_nhap" style="margin-bottom:8px;">' +
-      '<label for="chon_kieu_anh_3x4">Kiểu xử lý ảnh gắn vào CV</label>' +
-      '<select id="chon_kieu_anh_3x4">' +
-      '<option value="so_mi_xanh">Tự động mặc Áo sơ mi trắng • Nền xanh 3x4</option>' +
-      '<option value="so_mi_trang">Tự động mặc Áo sơ mi trắng • Nền trắng 3x4</option>' +
-      '<option value="vest_xanh">Tự động mặc Áo Vest công sở • Nền xanh 3x4</option>' +
-      '<option value="giu_anh_goc">Giữ nguyên ảnh gốc (chỉ cắt khung 3x4)</option>' +
-      "</select>" +
-      "</div>" +
-      '<label class="hop_kiem_dong"><input type="checkbox" id="hop_kiem_anh_vao_pdf_form"><span>Đính kèm ảnh cá nhân 3x4 vào file PDF ATS</span></label>' +
+      '<label class="hop_kiem_dong"><input type="checkbox" id="hop_kiem_anh_vao_pdf_form"><span>Đính kèm ảnh cá nhân vào file PDF ATS</span></label>' +
       "</div>" +
       "</div>" +
       '<div class="thanh_trang_thai_trinh_tao" id="thong_bao_anh_ca_nhan"></div>' +
@@ -852,15 +845,6 @@
           xu_ly_va_gan_anh(ev.target.result);
         };
         doc.readAsDataURL(file);
-      });
-    }
-
-    var chon_kieu_anh = document.getElementById("chon_kieu_anh_3x4");
-    if (chon_kieu_anh) {
-      chon_kieu_anh.addEventListener("change", function () {
-        if (anh_goc_tam_thoi) {
-          xu_ly_va_gan_anh(anh_goc_tam_thoi);
-        }
       });
     }
 
