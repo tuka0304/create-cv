@@ -25,7 +25,8 @@ function chuan_hoa_du_lieu_cv(du_lieu_tho, ten_tep_nguon) {
       mau_chu_dao: "#2563eb",
       che_do_mac_dinh: "sang",
       ten_tep_pdf: "ho_so_cv_ats.pdf",
-      ngon_ngu_muc_ats: "tieng_viet"
+      ngon_ngu_muc_ats: "tieng_viet",
+      kieu_mau_cv: "ats_co_dien"
     },
     du_lieu_tho.cau_hinh_chung || {}
   );
@@ -56,7 +57,8 @@ function chuan_hoa_du_lieu_cv(du_lieu_tho, ten_tep_nguon) {
       ten_don_vi_ho_tro: "Dịch vụ CV Web Sinh Viên",
       so_dien_thoai_zalo: "",
       lien_ket_zalo: "",
-      lien_ket_messenger: "",
+      lien_ket_facebook: "https://www.facebook.com/phideptrai0304/?locale=vi_VN",
+      lien_ket_messenger: "https://www.facebook.com/phideptrai0304/?locale=vi_VN",
       email_nhan_yeu_cau: "",
       danh_sach_goi_dich_vu: []
     },

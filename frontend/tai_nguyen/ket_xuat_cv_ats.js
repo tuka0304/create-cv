@@ -40,6 +40,14 @@
 
     document.title = (thong_tin_ca_nhan.ho_va_ten || "CV") + " — CV ATS";
 
+    var kieu_mau_cv = cau_hinh_chung.kieu_mau_cv || "ats_co_dien";
+    var mau_chu_dao = cau_hinh_chung.mau_chu_dao || "#1e3a8a";
+    var khung_goc = document.getElementById("trang_giay_ats");
+    if (khung_goc) {
+      khung_goc.setAttribute("data-kieu-mau", kieu_mau_cv);
+    }
+    document.documentElement.style.setProperty("--mau_chu_dao_ats", mau_chu_dao);
+
     var nhan = lay_nhan_muc_ats(cau_hinh_chung.ngon_ngu_muc_ats);
     var danh_sach_lien_he = [];
     if (thong_tin_ca_nhan.dien_thoai) {
@@ -63,8 +71,11 @@
 
     var nguon_anh = thong_tin_ca_nhan.url_anh_hien_thi || thong_tin_ca_nhan.duong_dan_anh || "";
     var co_anh_ats = Boolean(nguon_anh && thong_tin_ca_nhan.hien_thi_anh_tren_pdf);
+    var lop_anh_trai = kieu_mau_cv === "ats_anh_the_tieu_chuan" ? " phan_dau_anh_trai_ats" : "";
     var phan_dau_html = co_anh_ats
-      ? '<header class="phan_dau_ats phan_dau_co_anh_ats"><div class="thong_tin_dau_trai_ats"><h1 class="ho_ten_ats">' +
+      ? '<header class="phan_dau_ats phan_dau_co_anh_ats' +
+        lop_anh_trai +
+        '"><div class="thong_tin_dau_trai_ats"><h1 class="ho_ten_ats">' +
         thoat(thong_tin_ca_nhan.ho_va_ten) +
         "</h1>" +
         (thong_tin_ca_nhan.vi_tri_ung_tuyen ? '<p class="vi_tri_ats">' + thoat(thong_tin_ca_nhan.vi_tri_ung_tuyen) + "</p>" : "") +

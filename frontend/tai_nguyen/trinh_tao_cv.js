@@ -8,6 +8,16 @@
   var anh_goc_tam_thoi = "";
   var anh_avatar_github = "";
   var bo_dem_cap_nhat = null;
+  var cac_muc_hien_thi = {
+    muc_github: true,
+    muc_anh_the: true,
+    muc_hoc_van: true,
+    muc_ky_nang: true,
+    muc_kinh_nghiem: true,
+    muc_du_an: true,
+    muc_chung_chi: true,
+    muc_hoat_dong: true
+  };
 
   function sao_chep_sau(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -416,13 +426,233 @@
     iframe.style.marginBottom = Math.round(-1123 * (1 - ti_le)) + "px";
   }
 
+  function tao_mo_phong_mau_html(mau) {
+    var la_co_dien = mau.ma_mau === "ats_co_dien";
+    var co_anh_trai = mau.ma_mau === "ats_anh_the_tieu_chuan";
+    var co_anh_phai = mau.ma_mau === "ats_hien_dai";
+    var mau_nhan = mau.mau_chu_dao_goi_y || "#2563eb";
+    var kieu_tieu_de_muc =
+      mau.ma_mau === "ats_hien_dai"
+        ? "border-left:3px solid " + mau_nhan + ";color:" + mau_nhan + ";"
+        : mau.ma_mau === "ats_anh_the_tieu_chuan"
+          ? "background:#f1f5f9;border-left:3px solid " + mau_nhan + ";color:#0f172a;"
+          : "border-bottom:1px solid #334155;color:#0f172a;";
+
+    return (
+      '<div class="khung_mo_phong_a4" style="' +
+      (la_co_dien ? "font-family:Georgia,serif;" : "") +
+      '">' +
+      '<div class="mini_dau ' +
+      (la_co_dien ? "mini_dau_giua" : "") +
+      '" style="border-bottom-color:' +
+      (la_co_dien ? "#111827" : mau_nhan) +
+      ';">' +
+      (co_anh_trai ? '<div class="mini_anh_the"></div>' : "") +
+      '<div style="flex:1;">' +
+      '<div class="mini_ten" style="color:' +
+      (mau.ma_mau === "ats_hien_dai" ? mau_nhan : "#111827") +
+      ';">' +
+      thoat(mau.du_lieu_mau_goi_y.thong_tin_ca_nhan.ho_va_ten) +
+      "</div>" +
+      '<div style="font-size:0.65rem;color:#475569;">' +
+      thoat(mau.du_lieu_mau_goi_y.thong_tin_ca_nhan.vi_tri_ung_tuyen) +
+      "</div>" +
+      "</div>" +
+      (co_anh_phai ? '<div class="mini_anh_the"></div>' : "") +
+      "</div>" +
+      '<div class="mini_muc" style="' +
+      kieu_tieu_de_muc +
+      '">' +
+      (mau.ngon_ngu_muc_ats === "tieng_anh" ? "EDUCATION" : "HỌC VẤN") +
+      "</div>" +
+      '<div class="mini_dong_dai"></div><div class="mini_dong_ngan"></div>' +
+      '<div class="mini_muc" style="' +
+      kieu_tieu_de_muc +
+      '">' +
+      (mau.ngon_ngu_muc_ats === "tieng_anh" ? "SKILLS & PROJECTS" : "KỸ NĂNG & DỰ ÁN") +
+      "</div>" +
+      '<div class="mini_dong_dai"></div><div class="mini_dong_ngan"></div><div class="mini_dong_dai"></div>' +
+      '<div class="mini_muc" style="' +
+      kieu_tieu_de_muc +
+      '">' +
+      (mau.ngon_ngu_muc_ats === "tieng_anh" ? "EXPERIENCE" : "KINH NGHIỆM") +
+      "</div>" +
+      '<div class="mini_dong_dai"></div><div class="mini_dong_ngan"></div>' +
+      "</div>"
+    );
+  }
+
+  function ve_khoi_chon_mau_cv() {
+    var khoi_chon = document.getElementById("khoi_chon_mau_cv");
+    if (!khoi_chon || !window.kho_mau_cv) return;
+    var kieu_dang_chon = (du_lieu_hien_tai.cau_hinh_chung && du_lieu_hien_tai.cau_hinh_chung.kieu_mau_cv) || "ats_co_dien";
+    var danh_sach = window.kho_mau_cv.DANH_SACH_MAU_CV;
+
+    khoi_chon.innerHTML =
+      '<div class="tieu_de_trang_chon_mau">' +
+      "<div>" +
+      "<h1>Chọn Mẫu CV Chuẩn ATS Dành Cho Sinh Viên</h1>" +
+      "<p>Chọn một mẫu phù hợp với ngành học của bạn, sau đó điền thông tin (hoặc lấy nhanh từ link GitHub, tải ảnh cá nhân 3x4) và bấm Xuất PDF 1 trang chuẩn chỉnh.</p>" +
+      "</div>" +
+      '<button type="button" class="nut_bam nut_chinh" id="nut_tiep_tuc_ban_nhap">Tiếp tục nhập với mẫu đang chọn</button>' +
+      "</div>" +
+      '<div class="luoi_mau_cv">' +
+      danh_sach
+        .map(function (mau) {
+          var dang_chon = mau.ma_mau === kieu_dang_chon;
+          return (
+            '<article class="the_mau_cv ' +
+            (dang_chon ? "dang_duoc_chon" : "") +
+            '">' +
+            tao_mo_phong_mau_html(mau) +
+            '<span class="nhan_nganh_mau">' +
+            thoat(mau.nhom_nganh) +
+            "</span>" +
+            '<h3 style="font-size:1.02rem;font-weight:800;">' +
+            thoat(mau.ten_mau) +
+            "</h3>" +
+            '<p style="font-size:0.86rem;color:var(--mau_chu_phu);">' +
+            thoat(mau.mo_ta_mau) +
+            "</p>" +
+            '<div class="nhom_nut_the_mau">' +
+            '<button type="button" class="nut_bam nut_chinh" data-chon-mau-cv="' +
+            thoat(mau.ma_mau) +
+            '" data-kem-du-lieu="0">Chọn mẫu này & Điền thông tin</button>' +
+            '<button type="button" class="nut_bam nut_vien" data-chon-mau-cv="' +
+            thoat(mau.ma_mau) +
+            '" data-kem-du-lieu="1">Dùng kèm nội dung gợi ý của mẫu</button>' +
+            "</div>" +
+            "</article>"
+          );
+        })
+        .join("") +
+      "</div>";
+
+    var nut_tiep = document.getElementById("nut_tiep_tuc_ban_nhap");
+    if (nut_tiep) {
+      nut_tiep.addEventListener("click", function () {
+        if (window.chuyen_tab_xem_cv) window.chuyen_tab_xem_cv("tao_cv");
+      });
+    }
+
+    khoi_chon.querySelectorAll("[data-chon-mau-cv]").forEach(function (nut) {
+      nut.addEventListener("click", function () {
+        var ma_mau = nut.getAttribute("data-chon-mau-cv");
+        var kem_du_lieu = nut.getAttribute("data-kem-du-lieu") === "1";
+        ap_dung_mau_cv(ma_mau, kem_du_lieu);
+        if (window.chuyen_tab_xem_cv) window.chuyen_tab_xem_cv("tao_cv");
+      });
+    });
+  }
+
+  function ap_dung_hien_thi_cac_muc_form() {
+    var ban_do_id = {
+      muc_github: "phan_nhap_github",
+      muc_anh_the: "phan_nhap_anh_3x4",
+      muc_hoc_van: "phan_nhap_hoc_van",
+      muc_ky_nang: "phan_nhap_ky_nang",
+      muc_kinh_nghiem: "phan_nhap_kinh_nghiem",
+      muc_du_an: "phan_nhap_du_an",
+      muc_chung_chi: "phan_nhap_chung_chi",
+      muc_hoat_dong: "phan_nhap_hoat_dong"
+    };
+    Object.keys(ban_do_id).forEach(function (khoa) {
+      var el = document.getElementById(ban_do_id[khoa]);
+      if (el) {
+        el.classList.toggle("an_khoi", !cac_muc_hien_thi[khoa]);
+      }
+      var hop_kiem = document.querySelector('[data-cong-tac-muc="' + khoa + '"]');
+      if (hop_kiem) {
+        hop_kiem.checked = Boolean(cac_muc_hien_thi[khoa]);
+      }
+    });
+  }
+
+  function ap_dung_mau_cv(ma_mau, kem_du_lieu_mau) {
+    if (!window.kho_mau_cv) return;
+    var mau = window.kho_mau_cv.tim_mau_theo_ma(ma_mau);
+    du_lieu_hien_tai.cau_hinh_chung.kieu_mau_cv = mau.ma_mau;
+    du_lieu_hien_tai.cau_hinh_chung.mau_chu_dao = mau.mau_chu_dao_goi_y;
+    du_lieu_hien_tai.cau_hinh_chung.ngon_ngu_muc_ats = mau.ngon_ngu_muc_ats;
+
+    if (mau.cac_muc_bat_mac_dinh) {
+      cac_muc_hien_thi = Object.assign({}, cac_muc_hien_thi, mau.cac_muc_bat_mac_dinh);
+    }
+
+    if (mau.bat_anh_3x4_mac_dinh && du_lieu_hien_tai.thong_tin_ca_nhan.duong_dan_anh) {
+      du_lieu_hien_tai.thong_tin_ca_nhan.hien_thi_anh_tren_pdf = true;
+    }
+
+    if (kem_du_lieu_mau && mau.du_lieu_mau_goi_y) {
+      var goi_y = mau.du_lieu_mau_goi_y;
+      du_lieu_hien_tai.thong_tin_ca_nhan = Object.assign(
+        {},
+        du_lieu_hien_tai.thong_tin_ca_nhan,
+        goi_y.thong_tin_ca_nhan || {}
+      );
+      if (goi_y.muc_tieu_nghe_nghiep) du_lieu_hien_tai.muc_tieu_nghe_nghiep = goi_y.muc_tieu_nghe_nghiep;
+      if (Array.isArray(goi_y.hoc_van)) du_lieu_hien_tai.hoc_van = sao_chep_sau(goi_y.hoc_van);
+      if (Array.isArray(goi_y.ky_nang)) du_lieu_hien_tai.ky_nang = sao_chep_sau(goi_y.ky_nang);
+    }
+
+    var o_doi_nhanh = document.getElementById("chon_nhanh_mau_trong_form");
+    if (o_doi_nhanh) o_doi_nhanh.value = mau.ma_mau;
+    var nhan_ten_mau = document.getElementById("ten_mau_dang_chon_hien_tai");
+    if (nhan_ten_mau) nhan_ten_mau.textContent = mau.ten_mau;
+
+    dien_gia_tri_vao_cac_o_co_ban();
+    ket_xuat_danh_sach_muc_con();
+    ap_dung_hien_thi_cac_muc_form();
+    ve_khoi_chon_mau_cv();
+    dong_bo_xem_truoc();
+  }
+
   function ve_khung_trinh_tao_cv() {
     var khoi = document.getElementById("khoi_tao_cv_truc_quan");
     if (!khoi) return;
+    var mau_hien_tai = window.kho_mau_cv
+      ? window.kho_mau_cv.tim_mau_theo_ma((du_lieu_hien_tai.cau_hinh_chung && du_lieu_hien_tai.cau_hinh_chung.kieu_mau_cv) || "ats_co_dien")
+      : { ma_mau: "ats_co_dien", ten_mau: "Mẫu Harvard Cổ Điển" };
+    var danh_sach_mau = window.kho_mau_cv ? window.kho_mau_cv.DANH_SACH_MAU_CV : [];
 
     khoi.innerHTML =
       '<div class="cot_bieu_mau_cv">' +
-      '<section class="the_nhap_lieu">' +
+      '<section class="thanh_trang_thai_mau_dang_dung">' +
+      '<div class="hang_tren_mau_dang_dung">' +
+      '<div><span style="font-size:0.8rem;color:var(--mau_chu_phu);display:block;">Mẫu CV đang sử dụng</span><strong id="ten_mau_dang_chon_hien_tai">' +
+      thoat(mau_hien_tai.ten_mau) +
+      "</strong></div>" +
+      '<div class="nhom_tac_vu_nhanh">' +
+      '<select id="chon_nhanh_mau_trong_form" class="o_nhap_chuan" style="width:auto;min-width:210px;">' +
+      danh_sach_mau
+        .map(function (m) {
+          return (
+            '<option value="' +
+            thoat(m.ma_mau) +
+            '" ' +
+            (m.ma_mau === mau_hien_tai.ma_mau ? "selected" : "") +
+            ">" +
+            thoat(m.ten_mau) +
+            "</option>"
+          );
+        })
+        .join("") +
+      "</select>" +
+      '<button type="button" class="nut_bam nut_vien" id="nut_quay_lai_chon_mau">Đổi mẫu khác</button>' +
+      "</div>" +
+      "</div>" +
+      '<div class="nhom_cong_tac_muc">' +
+      '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_github" checked><span>Link GitHub</span></label>' +
+      '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_anh_the" checked><span>Ảnh thẻ 3x4</span></label>' +
+      '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_hoc_van" checked><span>Học vấn</span></label>' +
+      '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_ky_nang" checked><span>Kỹ năng</span></label>' +
+      '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_kinh_nghiem" checked><span>Kinh nghiệm</span></label>' +
+      '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_du_an" checked><span>Dự án</span></label>' +
+      '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_chung_chi" checked><span>Chứng chỉ</span></label>' +
+      '<label class="nhan_cong_tac_muc"><input type="checkbox" data-cong-tac-muc="muc_hoat_dong" checked><span>Hoạt động</span></label>' +
+      "</div>" +
+      "</section>" +
+      '<section class="the_nhap_lieu" id="phan_nhap_github">' +
       '<h2 class="tieu_de_phan_nhap"><span>1. Nhập nhanh từ Link GitHub</span></h2>' +
       '<div class="hang_nhap_github">' +
       '<input type="text" id="nhap_link_github_nhanh" placeholder="Dán link GitHub (vd: https://github.com/tuka0304)">' +
@@ -430,7 +660,7 @@
       "</div>" +
       '<div class="thanh_trang_thai_trinh_tao" id="thong_bao_github"></div>' +
       "</section>" +
-      '<section class="the_nhap_lieu">' +
+      '<section class="the_nhap_lieu" id="phan_nhap_anh_3x4">' +
       '<h2 class="tieu_de_phan_nhap"><span>2. Ảnh cá nhân & Tự tạo ảnh thẻ 3x4</span></h2>' +
       '<div class="khung_tai_anh_nhanh">' +
       '<div class="anh_xem_truoc_nho" id="anh_xem_truoc_nho"><span>Chưa có ảnh</span></div>' +
@@ -474,31 +704,31 @@
       "</div>" +
       '<div class="luoi_hai_o">' +
       '<div class="truong_nhap"><label for="nhap_cv_ngon_ngu_ats">Ngôn ngữ tiêu đề PDF ATS</label><select id="nhap_cv_ngon_ngu_ats"><option value="tieng_viet">Tiếng Việt</option><option value="tieng_anh">Tiếng Anh (English)</option></select></div>' +
-      '<div class="truong_nhap"><label for="nhap_cv_mau_chu_dao">Màu chủ đạo Web</label><input type="color" id="nhap_cv_mau_chu_dao" style="height:38px;padding:2px;"></div>' +
+      '<div class="truong_nhap"><label for="nhap_cv_mau_chu_dao">Màu chủ đạo Web & Mẫu</label><input type="color" id="nhap_cv_mau_chu_dao" style="height:38px;padding:2px;"></div>' +
       "</div>" +
       '<div class="truong_nhap"><label for="nhap_cv_muc_tieu">Mục tiêu nghề nghiệp (hỗ trợ **in đậm**)</label><textarea id="nhap_cv_muc_tieu"></textarea></div>' +
       "</section>" +
-      '<section class="the_nhap_lieu">' +
+      '<section class="the_nhap_lieu" id="phan_nhap_hoc_van">' +
       '<h2 class="tieu_de_phan_nhap"><span>4. Học vấn</span><button type="button" class="nut_nho_them" data-them-muc="hoc_van">+ Thêm trường</button></h2>' +
       '<div id="danh_sach_form_hoc_van"></div>' +
       "</section>" +
-      '<section class="the_nhap_lieu">' +
+      '<section class="the_nhap_lieu" id="phan_nhap_ky_nang">' +
       '<h2 class="tieu_de_phan_nhap"><span>5. Kỹ năng chuyên môn</span><button type="button" class="nut_nho_them" data-them-muc="ky_nang">+ Thêm nhóm</button></h2>' +
       '<div id="danh_sach_form_ky_nang"></div>' +
       "</section>" +
-      '<section class="the_nhap_lieu">' +
+      '<section class="the_nhap_lieu" id="phan_nhap_kinh_nghiem">' +
       '<h2 class="tieu_de_phan_nhap"><span>6. Kinh nghiệm làm việc</span><button type="button" class="nut_nho_them" data-them-muc="kinh_nghiem">+ Thêm kinh nghiệm</button></h2>' +
       '<div id="danh_sach_form_kinh_nghiem"></div>' +
       "</section>" +
-      '<section class="the_nhap_lieu">' +
+      '<section class="the_nhap_lieu" id="phan_nhap_du_an">' +
       '<h2 class="tieu_de_phan_nhap"><span>7. Dự án tiêu biểu</span><button type="button" class="nut_nho_them" data-them-muc="du_an">+ Thêm dự án</button></h2>' +
       '<div id="danh_sach_form_du_an"></div>' +
       "</section>" +
-      '<section class="the_nhap_lieu">' +
+      '<section class="the_nhap_lieu" id="phan_nhap_chung_chi">' +
       '<h2 class="tieu_de_phan_nhap"><span>8. Chứng chỉ & Giải thưởng</span><button type="button" class="nut_nho_them" data-them-muc="chung_chi_giai_thuong">+ Thêm mục</button></h2>' +
       '<div id="danh_sach_form_chung_chi"></div>' +
       "</section>" +
-      '<section class="the_nhap_lieu">' +
+      '<section class="the_nhap_lieu" id="phan_nhap_hoat_dong">' +
       '<h2 class="tieu_de_phan_nhap"><span>9. Hoạt động ngoại khóa</span><button type="button" class="nut_nho_them" data-them-muc="hoat_dong_ngoai_khoa">+ Thêm hoạt động</button></h2>' +
       '<div id="danh_sach_form_hoat_dong"></div>' +
       "</section>" +
@@ -523,11 +753,34 @@
 
     dien_gia_tri_vao_cac_o_co_ban();
     ket_xuat_danh_sach_muc_con();
+    ap_dung_hien_thi_cac_muc_form();
     gan_su_kien_cho_form();
     setTimeout(can_chinh_ti_le_khung_xem_truoc, 80);
   }
 
   function gan_su_kien_cho_form() {
+    var chon_nhanh_mau = document.getElementById("chon_nhanh_mau_trong_form");
+    if (chon_nhanh_mau) {
+      chon_nhanh_mau.addEventListener("change", function () {
+        ap_dung_mau_cv(chon_nhanh_mau.value, false);
+      });
+    }
+
+    var nut_quay_lai = document.getElementById("nut_quay_lai_chon_mau");
+    if (nut_quay_lai) {
+      nut_quay_lai.addEventListener("click", function () {
+        if (window.chuyen_tab_xem_cv) window.chuyen_tab_xem_cv("chon_mau");
+      });
+    }
+
+    document.querySelectorAll("[data-cong-tac-muc]").forEach(function (hop) {
+      hop.addEventListener("change", function () {
+        var khoa = hop.getAttribute("data-cong-tac-muc");
+        cac_muc_hien_thi[khoa] = hop.checked;
+        ap_dung_hien_thi_cac_muc_form();
+      });
+    });
+
     var lien_ket_co_ban = {
       nhap_cv_ho_ten: function (v) {
         du_lieu_hien_tai.thong_tin_ca_nhan.ho_va_ten = v;
@@ -815,6 +1068,8 @@
     window.addEventListener("resize", can_chinh_ti_le_khung_xem_truoc);
   }
 
+  window.can_chinh_khung_xem_truoc_form = can_chinh_ti_le_khung_xem_truoc;
+
   window.lay_du_lieu_cv_dang_soan = function () {
     return du_lieu_hien_tai;
   };
@@ -824,6 +1079,8 @@
     du_lieu_mac_dinh = sao_chep_sau(du_lieu_goc || du_lieu_khoi_tao);
     che_do_api_hien_tai = Boolean(che_do_api);
     luu_ban_nhap_tam();
+    ve_khoi_chon_mau_cv();
     ve_khung_trinh_tao_cv();
   };
 })();
+

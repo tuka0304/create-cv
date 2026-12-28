@@ -150,7 +150,7 @@ async function tao_buffer_pdf_chuan_ats(thu_muc_goc, du_lieu_tuy_chon) {
     const bo_dem_pdf = await trang.pdf({
       format: "A4",
       preferCSSPageSize: true,
-      printBackground: false,
+      printBackground: true,
       pageRanges: "1"
     });
 

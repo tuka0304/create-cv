@@ -25,6 +25,7 @@
 
     var duong_dan_tai_pdf = window.ket_noi_api.lay_duong_dan_tai_pdf(du_lieu, che_do_api);
     var ten_tep_pdf = cau_hinh_chung.ten_tep_pdf || "ho_so_cv_ats.pdf";
+    var link_fb = dich_vu.lien_ket_facebook || dich_vu.lien_ket_messenger || "https://www.facebook.com/phideptrai0304/?locale=vi_VN";
 
     var thanh_dieu_huong = document.getElementById("thanh_dieu_huong");
     thanh_dieu_huong.innerHTML =
@@ -38,9 +39,10 @@
       "</span>" +
       "</div>" +
       '<div class="nhom_chuyen_che_do">' +
-      '<button type="button" class="nut_tab_che_do dang_chon" data-che-do-xem="tao_cv">Điền Mẫu & Tạo CV</button>' +
+      '<button type="button" class="nut_tab_che_do dang_chon" data-che-do-xem="chon_mau">1. Chọn Mẫu CV</button>' +
+      '<button type="button" class="nut_tab_che_do" data-che-do-xem="tao_cv">2. Điền Mẫu & Xuất PDF</button>' +
       '<button type="button" class="nut_tab_che_do" data-che-do-xem="web">Web Portfolio</button>' +
-      '<button type="button" class="nut_tab_che_do" data-che-do-xem="ats">Bản PDF Chuẩn ATS (1 Trang)</button>' +
+      '<button type="button" class="nut_tab_che_do" data-che-do-xem="ats">Bản PDF ATS</button>' +
       "</div>" +
       '<div class="nhom_tac_vu_nhanh">' +
       '<button type="button" class="nut_bam nut_chinh" id="nut_xuat_pdf_nhanh_thanh_tren">Xuất PDF Chuẩn ATS</button>' +
@@ -266,7 +268,9 @@
           thoat(dich_vu.tieu_de_hop_thoai) +
           "</h3><p>" +
           thoat(dich_vu.mo_ta_ngan) +
-          '</p></div><button type="button" class="nut_keu_goi_trang" data-mo-hop-thoai-dich-vu">Liên hệ ngay để làm CV</button></section>'
+          '</p></div><a class="nut_keu_goi_trang" href="' +
+          thoat(link_fb) +
+          '" target="_blank" rel="noopener noreferrer">Liên hệ ngay qua Facebook</a></section>'
         : "");
 
     var khoi_xem_ats = document.getElementById("khoi_xem_ats");
@@ -275,7 +279,11 @@
 
     var vung_nut_noi = document.getElementById("vung_nut_noi_dich_vu");
     vung_nut_noi.innerHTML = dich_vu.hien_thi_nut
-      ? '<button type="button" class="nut_lien_he_noi" data-mo-hop-thoai-dich-vu">' + thoat(dich_vu.nhan_nut_noi) + "</button>"
+      ? '<a class="nut_lien_he_noi" href="' +
+        thoat(link_fb) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        thoat(dich_vu.nhan_nut_noi) +
+        "</a>"
       : "";
 
     var khoi_goi = Array.isArray(dich_vu.danh_sach_goi_dich_vu)
@@ -314,18 +322,14 @@
       '<div class="nhom_nhap_lieu"><label for="nhap_lien_he_khach">Số Zalo hoặc Email nhận phản hồi</label><input type="text" id="nhap_lien_he_khach" placeholder="Ví dụ: 0987 654 321"></div>' +
       '<div class="nhom_nhap_lieu"><label for="nhap_yeu_cau_rieng">Yêu cầu riêng cho CV web động</label><textarea id="nhap_yeu_cau_rieng" rows="3" placeholder="Ví dụ: Cần hiệu ứng chuyển cảnh mượt, thêm phần trưng bày đồ án, tên miền riêng..."></textarea></div>' +
       '<div class="nhom_nut_lien_he_nhanh">' +
-      (che_do_api ? '<button type="button" class="nut_bam nut_chinh" id="nut_gui_truc_tiep_backend">Gửi yêu cầu trực tiếp</button>' : "") +
+      '<button type="button" class="nut_bam nut_chinh" id="nut_gui_messenger" data-lien-ket="' +
+      thoat(link_fb) +
+      '">Liên hệ ngay qua Facebook</button>' +
+      (che_do_api ? '<button type="button" class="nut_bam nut_vien" id="nut_gui_truc_tiep_backend">Gửi yêu cầu trực tiếp</button>' : "") +
       (dich_vu.lien_ket_zalo
-        ? '<button type="button" class="nut_bam ' +
-          (che_do_api ? "nut_vien" : "nut_chinh") +
-          '" id="nut_gui_zalo" data-lien-ket="' +
+        ? '<button type="button" class="nut_bam nut_vien" id="nut_gui_zalo" data-lien-ket="' +
           thoat(dich_vu.lien_ket_zalo) +
           '">Nhắn ngay qua Zalo</button>'
-        : "") +
-      (dich_vu.lien_ket_messenger
-        ? '<button type="button" class="nut_bam nut_vien" id="nut_gui_messenger" data-lien-ket="' +
-          thoat(dich_vu.lien_ket_messenger) +
-          '">Nhắn qua Messenger</button>'
         : "") +
       (dich_vu.email_nhan_yeu_cau
         ? '<button type="button" class="nut_bam nut_vien" id="nut_gui_email" data-email="' +

@@ -4,6 +4,7 @@ cau_hinh_chung:
   che_do_mac_dinh: sang
   ten_tep_pdf: ho_so_cv_ats.pdf
   ngon_ngu_muc_ats: tieng_viet
+  kieu_mau_cv: ats_co_dien
 thong_tin_ca_nhan:
   ho_va_ten: Nguyễn Minh Tuấn
   vi_tri_ung_tuyen: Thực Tập Sinh Phát Triển Web Fullstack (Node.js / React)
@@ -120,7 +121,8 @@ dich_vu_lam_cv_dong:
   ten_don_vi_ho_tro: Dịch vụ Thiết kế CV Web Sinh Viên
   so_dien_thoai_zalo: '0912345678'
   lien_ket_zalo: https://zalo.me/0912345678
-  lien_ket_messenger: https://m.me/nguyenminhtuan.dev
+  lien_ket_facebook: https://www.facebook.com/phideptrai0304/?locale=vi_VN
+  lien_ket_messenger: https://www.facebook.com/phideptrai0304/?locale=vi_VN
   email_nhan_yeu_cau: dichvu.cvweb@gmail.com
   danh_sach_goi_dich_vu:
     - ma_goi: co_ban_sinh_vien
