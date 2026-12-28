@@ -1,0 +1,214 @@
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+:root {
+  --ti_le_co_chu_ats: 1;
+  --le_trang_doc_ats: 12mm;
+  --le_trang_ngang_ats: 14mm;
+  --co_chu_goc_ats: 9.6pt;
+  --chieu_cao_dong_ats: 1.32;
+  --khoang_cach_muc_ats: 7.5pt;
+  --khoang_cach_khoi_ats: 4.5pt;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: #111827;
+  font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.trang_giay_ats {
+  width: 210mm;
+  padding: calc(var(--le_trang_doc_ats) * var(--ti_le_co_chu_ats)) calc(var(--le_trang_ngang_ats) * var(--ti_le_co_chu_ats));
+  background: #ffffff;
+  color: #111827;
+  font-size: calc(var(--co_chu_goc_ats) * var(--ti_le_co_chu_ats));
+  line-height: var(--chieu_cao_dong_ats);
+  margin: 0 auto;
+}
+
+.phan_dau_ats {
+  text-align: center;
+  margin-bottom: calc(var(--khoang_cach_muc_ats) * var(--ti_le_co_chu_ats));
+  padding-bottom: calc(5pt * var(--ti_le_co_chu_ats));
+  border-bottom: 1.2pt solid #111827;
+}
+
+.phan_dau_co_anh_ats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12pt;
+  text-align: left;
+}
+
+.thong_tin_dau_trai_ats {
+  flex: 1;
+}
+
+.anh_the_ats {
+  width: 22mm;
+  height: 29.3mm;
+  object-fit: cover;
+  border: 0.6pt solid #9ca3af;
+  flex-shrink: 0;
+}
+
+.ho_ten_ats {
+  font-size: calc(17pt * var(--ti_le_co_chu_ats));
+  font-weight: 700;
+  letter-spacing: 0.4pt;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: calc(2pt * var(--ti_le_co_chu_ats));
+}
+
+.vi_tri_ats {
+  font-size: calc(10.2pt * var(--ti_le_co_chu_ats));
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: calc(3.5pt * var(--ti_le_co_chu_ats));
+}
+
+.thong_tin_lien_he_ats {
+  font-size: calc(8.6pt * var(--ti_le_co_chu_ats));
+  color: #1f2937;
+  line-height: 1.35;
+}
+
+.thong_tin_lien_he_ats a {
+  color: #111827;
+  text-decoration: none;
+}
+
+.ngan_cach_ats {
+  margin: 0 4pt;
+  color: #6b7280;
+}
+
+.muc_ats {
+  margin-bottom: calc(var(--khoang_cach_muc_ats) * var(--ti_le_co_chu_ats));
+}
+
+.muc_ats:last-child {
+  margin-bottom: 0;
+}
+
+.tieu_de_muc_ats {
+  font-size: calc(10pt * var(--ti_le_co_chu_ats));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5pt;
+  color: #000000;
+  border-bottom: 0.8pt solid #374151;
+  padding-bottom: calc(1.5pt * var(--ti_le_co_chu_ats));
+  margin-bottom: calc(4pt * var(--ti_le_co_chu_ats));
+}
+
+.doan_van_ats {
+  color: #111827;
+  text-align: left;
+}
+
+.khoi_muc_ats {
+  margin-bottom: calc(var(--khoang_cach_khoi_ats) * var(--ti_le_co_chu_ats));
+}
+
+.khoi_muc_ats:last-child {
+  margin-bottom: 0;
+}
+
+.dong_tieu_de_ats {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8pt;
+}
+
+.tieu_de_chinh_ats {
+  font-weight: 700;
+  color: #000000;
+}
+
+.thoi_gian_ats {
+  font-size: calc(8.8pt * var(--ti_le_co_chu_ats));
+  color: #1f2937;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dong_phu_ats {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8pt;
+  font-style: italic;
+  color: #1f2937;
+  margin-bottom: calc(1.5pt * var(--ti_le_co_chu_ats));
+}
+
+.lien_ket_phu_ats {
+  font-style: normal;
+  font-size: calc(8.4pt * var(--ti_le_co_chu_ats));
+  color: #1f2937;
+}
+
+.lien_ket_phu_ats a {
+  color: #111827;
+  text-decoration: underline;
+}
+
+.danh_sach_chi_tiet_ats {
+  margin-left: 13pt;
+  margin-top: calc(1.5pt * var(--ti_le_co_chu_ats));
+}
+
+.danh_sach_chi_tiet_ats li {
+  margin-bottom: calc(1.2pt * var(--ti_le_co_chu_ats));
+}
+
+.danh_sach_chi_tiet_ats li:last-child {
+  margin-bottom: 0;
+}
+
+.nhom_ky_nang_ats {
+  margin-bottom: calc(2pt * var(--ti_le_co_chu_ats));
+}
+
+.nhom_ky_nang_ats:last-child {
+  margin-bottom: 0;
+}
+
+.ten_nhom_ky_nang_ats {
+  font-weight: 700;
+  color: #000000;
+}
+
+.ma_noi_tuyen {
+  font-family: inherit;
+  font-weight: 600;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+  }
+
+  .trang_giay_ats {
+    margin: 0;
+    box-shadow: none;
+  }
+}

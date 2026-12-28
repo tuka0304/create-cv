@@ -1,0 +1,22 @@
+{
+  "name": "tao-cv-web-va-pdf-ats",
+  "version": "2.0.0",
+  "private": true,
+  "description": "He thong tao CV dang Web Portfolio, xuat PDF 1 trang chuan ATS va Studio anh the 3x4 theo kien truc tach roi Frontend va Backend.",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "chay_backend": "node backend/may_chu_api.js",
+    "chay_frontend": "node frontend/cong_cu_giao_dien/may_chu_frontend.js",
+    "xem_thu": "node backend/dich_vu/chay_dong_thoi.js",
+    "xay_dung": "node backend/dich_vu/xuat_ban_tinh.js",
+    "xuat_pdf": "node backend/dich_vu/dich_vu_xuat_pdf.js",
+    "tai_mo_hinh": "node frontend/cong_cu_giao_dien/tai_mo_hinh_ai.js",
+    "tao_anh_the": "node backend/dich_vu/dich_vu_anh_the.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

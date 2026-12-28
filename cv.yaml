@@ -1,0 +1,134 @@
+cau_hinh_chung:
+  tieu_de_trang: Nguyễn Minh Tuấn — CV & Portfolio Sinh Viên CNTT
+  mau_chu_dao: '#2563eb'
+  che_do_mac_dinh: sang
+  ten_tep_pdf: ho_so_cv_ats.pdf
+  ngon_ngu_muc_ats: tieng_viet
+thong_tin_ca_nhan:
+  ho_va_ten: Nguyễn Minh Tuấn
+  vi_tri_ung_tuyen: Thực Tập Sinh Phát Triển Web Fullstack (Node.js / React)
+  dien_thoai: 0912 345 678
+  email: minhtuan.dev@gmail.com
+  dia_chi: Quận Cầu Giấy, Hà Nội
+  linkedin: https://linkedin.com/in/nguyenminhtuan-dev
+  github: https://github.com/nguyenminhtuan-dev
+  portfolio: https://nguyenminhtuan-dev.github.io
+  anh_dai_dien_chu: MT
+  duong_dan_anh: ''
+  hien_thi_anh_tren_pdf: false
+muc_tieu_nghe_nghiep: Sinh viên năm 4 ngành Công nghệ Thông tin với nền tảng vững chắc về **JavaScript**, **TypeScript**, **React** và **Node.js**. Đã hoàn thành **3 dự án web thực tế** tích hợp RESTful API, cơ sở dữ liệu quan hệ và CI/CD tự động. Mong muốn gia nhập vị trí Thực tập sinh Fullstack để đóng góp vào sản phẩm thực tế và rèn luyện tư duy kiến trúc hệ thống.
+hoc_van:
+  - truong: Đại học Bách khoa Hà Nội
+    chuyen_nganh: Kỹ thuật Phần mềm (Hệ Cử nhân)
+    thoi_gian: 09/2023 - 06/2027
+    diem_gpa: 3.58 / 4.0
+    thanh_tich_hoc_tap:
+      - Học bổng Khuyến khích Học tập Loại Giỏi **3 kỳ liên tiếp** (2024 - 2025)
+      - Thành viên nòng cốt CLB Lập trình Sinh viên, hướng dẫn **40+ sinh viên** năm nhất môn Cấu trúc dữ liệu
+ky_nang:
+  - nhom: Ngôn ngữ lập trình
+    danh_sach:
+      - JavaScript (ES6+)
+      - TypeScript
+      - Python
+      - HTML5
+      - CSS3
+      - SQL
+  - nhom: Frontend & Giao diện
+    danh_sach:
+      - React
+      - Next.js
+      - Tailwind CSS
+      - Responsive Design
+  - nhom: Backend & Cơ sở dữ liệu
+    danh_sach:
+      - Node.js
+      - Express.js
+      - PostgreSQL
+      - MongoDB
+      - RESTful API
+  - nhom: Công cụ & Triển khai
+    danh_sach:
+      - Git
+      - GitHub Actions
+      - Docker
+      - Puppeteer
+      - Linux
+du_an:
+  - ten_du_an: Hệ thống Quản lý Đăng ký Tín chỉ & Lịch học Thông minh
+    vai_tro: Trưởng nhóm & Fullstack Developer
+    thoi_gian: 08/2026 - 11/2026
+    cong_nghe:
+      - React
+      - Node.js
+      - PostgreSQL
+      - Docker
+    lien_ket_ma_nguon: https://github.com/nguyenminhtuan-dev/quan-ly-tin-chi
+    lien_ket_chay_thu: https://tin-chi-demo.vercel.app
+    mo_ta_ket_qua:
+      - Thiết kế thuật toán gợi ý thời khóa biểu không trùng lịch, giảm **65% thời gian** xếp môn cho sinh viên thử nghiệm
+      - Xây dựng API xác thực JWT và tối ưu truy vấn PostgreSQL giúp xử lý **500 yêu cầu/giây** với độ trễ dưới `80ms`
+  - ten_du_an: Nền tảng Chia sẻ Tài liệu & Đề thi Sinh viên
+    vai_tro: Backend Developer
+    thoi_gian: 02/2026 - 05/2026
+    cong_nghe:
+      - Express.js
+      - MongoDB
+      - GitHub Actions
+    lien_ket_ma_nguon: https://github.com/nguyenminhtuan-dev/chia-se-tai-lieu
+    lien_ket_chay_thu: ''
+    mo_ta_ket_qua:
+      - Phát triển bộ lọc tìm kiếm toàn văn theo mã học phần, hỗ trợ **1.200+ tài liệu** với tốc độ phản hồi dưới `120ms`
+      - Thiết lập quy trình kiểm thử và đóng gói tự động bằng **GitHub Actions**, giảm lỗi triển khai thủ công xuống `0%`
+  - ten_du_an: Trình tạo CV Web & Xuất PDF Chuẩn ATS
+    vai_tro: Tác giả dự án
+    thoi_gian: 12/2026
+    cong_nghe:
+      - HTML5
+      - CSS3
+      - Puppeteer
+      - YAML
+    lien_ket_ma_nguon: https://github.com/nguyenminhtuan-dev/tao-cv-ats
+    lien_ket_chay_thu: https://nguyenminhtuan-dev.github.io
+    mo_ta_ket_qua:
+      - Tự động chuyển đổi một tệp cấu hình duy nhất thành trang Web Portfolio và bản PDF **1 trang chuẩn ATS**
+kinh_nghiem:
+  - don_vi: Công ty Giải pháp Số Việt Tech
+    vi_tri: Thực tập sinh Frontend Web
+    thoi_gian: 06/2026 - 09/2026
+    dia_diem: Hà Nội
+    mo_ta_cong_viec:
+      - Phát triển **12+ giao diện** quản trị bằng `React` và `TypeScript`, tối ưu điểm Lighthouse từ `72` lên `94`
+      - Phối hợp với đội ngũ Backend tích hợp API báo cáo thời gian thực, giảm **30% lỗi hiển thị** dữ liệu trên thiết bị di động
+chung_chi_giai_thuong:
+  - ten: Giải Nhì Cuộc thi Hackathon Sinh viên Sáng tạo
+    to_chuc: Hội Sinh viên CNTT Hà Nội
+    thoi_gian: 10/2026
+  - ten: Chứng chỉ TOEIC 785 (Nghe & Đọc)
+    to_chuc: IIG Việt Nam
+    thoi_gian: 04/2026
+hoat_dong_ngoai_khoa:
+  - to_chuc: CLB Lập trình IT-Zone
+    vai_tro: Phó Ban Chuyên môn
+    thoi_gian: 10/2024 - Hiện tại
+    mo_ta: Tổ chức **5 buổi workshop** về Git, JavaScript và kỹ năng viết CV kỹ thuật cho hơn **200 sinh viên**
+dich_vu_lam_cv_dong:
+  hien_thi_nut: true
+  nhan_nut_noi: Liên hệ ngay • Làm CV Web Động
+  tieu_de_hop_thoai: Đặt Làm CV Web Động & Portfolio Theo Yêu Cầu
+  mo_ta_ngan: Nâng cấp từ bản CV tĩnh lên Website Portfolio tương tác độc quyền, tên miền riêng và tối ưu ATS chuẩn theo ngành học của bạn.
+  ten_don_vi_ho_tro: Dịch vụ Thiết kế CV Web Sinh Viên
+  so_dien_thoai_zalo: '0912345678'
+  lien_ket_zalo: https://zalo.me/0912345678
+  lien_ket_messenger: https://m.me/nguyenminhtuan.dev
+  email_nhan_yeu_cau: dichvu.cvweb@gmail.com
+  danh_sach_goi_dich_vu:
+    - ma_goi: co_ban_sinh_vien
+      ten_goi: Gói Sinh Viên Nhanh
+      mo_ta_goi: Tùy chỉnh màu sắc, bố cục cá nhân hóa + Xuất PDF 1 trang chuẩn ATS + Hướng dẫn deploy GitHub Pages
+    - ma_goi: web_dong_tuong_tac
+      ten_goi: Gói CV Web Động Theo Yêu Cầu
+      mo_ta_goi: Thiết kế hiệu ứng tương tác độc quyền, bộ lọc dự án, form liên hệ gửi thẳng về Email/Telegram
+    - ma_goi: tron_goi_song_ngu
+      ten_goi: Gói Trọn Gói Song Ngữ & Tên Miền Riêng
+      mo_ta_goi: Chuyển đổi Anh - Việt mượt mà, gắn tên miền .id.vn/.dev và rà soát từ khóa ATS theo JD mục tiêu

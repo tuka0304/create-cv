@@ -1,0 +1,16 @@
+{
+  "name": "may-chu-cv-ats",
+  "version": "1.0.0",
+  "description": "Tang Backend REST API doc lap xu ly du lieu CV, xuat PDF chuan ATS va dich vu anh the 3x4.",
+  "scripts": {
+    "chay_api": "node may_chu_api.js",
+    "xuat_pdf": "node dich_vu/dich_vu_xuat_pdf.js",
+    "xuat_ban_tinh": "node dich_vu/xuat_ban_tinh.js",
+    "tao_anh_the": "node dich_vu/dich_vu_anh_the.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "puppeteer-core": "^23.11.1"
+  }
+}
+
